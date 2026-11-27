@@ -1,28 +1,30 @@
+
+const {Nodo} = require('./Nodo');
 class ListaEnlazada {
 
-    constructor(cabeza = null) {
-        this.cabeza = cabeza;
+    constructor() {
+        this.cabeza = null;
         this.cola = null;
         this.tamanio = 0;
     }
 
-    agregarAlInicio(dato){
+    agregarAlInicio(dato) {
         const nuevo = new Nodo(dato);
-            nuevo.siguiente = this.cabeza;
-            this.cabeza = nuevo;
+
+        nuevo.siguiente = this.cabeza;
+        this.cabeza = nuevo;
+
+        if (this.cola === null) {
+            this.cola = nuevo;
+        }
+
+        this.tamanio++;
     }
 
-    imprimirLista(){
+    recorrecr(){
         let actual = this.cabeza;
         while (actual != null){
-            console.log(`
-        nombre: ${actual.nombre}
-        especie: ${actual.especie}
-        fecha: ${actual.fecha}
-        motivo: ${actual.motivo}
-        veterinario: ${actual.veterinario}
-        costo: ${actual.costo}
-        `);
+            console.log(actual.dato)
             console.log("-----------------");
             actual = actual.siguiente;
         }
@@ -32,11 +34,48 @@ class ListaEnlazada {
         let actual = this.cabeza;
         let valorTotal = 0;
         while (actual != null){
-            valorTotal += actual.costo;
+            valorTotal += actual.dato.costo;
             actual = actual.siguiente;
         }
         console.log(`El valor total de la lista es $${valorTotal}`);
     }
+
+    agregarAlFinal(dato){
+        const nuevo = new Nodo(dato);
+
+        if (this.cabeza === null) {
+            this.cabeza = nuevo;
+            this.cola = nuevo;
+        } else {
+
+            this.cola.siguiente = nuevo;
+            this.cola = nuevo;
+        }
+        this.tamanio++;
+    }
+
+    aArreglo(){
+        let actual = this.cabeza;
+        let lista =[];
+        while(actual != null){
+            lista.push(actual.dato);
+            actual = actual.siguiente;
+        }
+        return lista;
+    }
+
+    obtenerTamanio(){
+        return this.tamanio;
+    }
+
+    estaVacia(){
+        if (this.cabeza === null && this.cola === null){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
 }
 
 module.exports = {

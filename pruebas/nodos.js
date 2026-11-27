@@ -1,4 +1,3 @@
-const {Nodo} = require('../Nodo');
 const {ListaEnlazada} = require('../ListaEnlazada');
 let nodo1 ={
     nombre : 'lola',
@@ -27,18 +26,24 @@ let nodo3 ={
     costo: 150000
 };
 
+let nodo4 ={
+    nombre : 'firu',
+    especie : 'perro',
+    fecha: '20/05',
+    motivo: 'limpieza dental',
+    veterinario: 'Dra. Rios',
+    costo: 150000
+};
 
+const lista = new ListaEnlazada()
 
-new Nodo(nodo1);
-new Nodo(nodo2);
-new Nodo(nodo3);
-
-nodo1.siguiente = nodo2;
-nodo2.siguiente = nodo3;
-
-let lista = new ListaEnlazada(nodo1);
-console.log(lista);
-// console.log(nodo1);
-console.log("recorriendo la lista")
-lista.imprimirLista();
+lista.agregarAlInicio(nodo3);
+lista.agregarAlInicio(nodo2);
+lista.agregarAlInicio(nodo1);
+lista.agregarAlFinal(nodo4);
+lista.recorrecr();
 lista.costoTotalLista();
+
+console.log(lista.aArreglo());
+console.log(lista.obtenerTamanio());
+
