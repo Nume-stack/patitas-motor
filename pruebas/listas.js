@@ -1,5 +1,5 @@
-const {ListaEnlazada} = require('../ListaEnlazada');
-const {Nodo} = require('../Nodo')
+const {ListaEnlazada} = require('../src/ListaEnlazada');
+const {Nodo} = require('../src/Nodo')
 let nodo1 ={
     nombre : 'lola',
     especie : 'gato',
