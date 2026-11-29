@@ -21,11 +21,21 @@ class ListaEnlazada {
         this.tamanio++;
     }
 
-    recorrecr(){
+    imprimir(){
         let actual = this.cabeza;
         while (actual != null){
             console.log(actual.dato)
             console.log("-----------------");
+            actual = actual.siguiente;
+        }
+    }
+
+    recorrer(callback) {
+        let actual = this.cabeza;
+
+        while (actual !== null) {
+            callback(actual.dato);
+
             actual = actual.siguiente;
         }
     }
@@ -75,6 +85,74 @@ class ListaEnlazada {
             return false;
         }
     }
+
+    buscar(condicion){
+        let actual = this.cabeza;
+        while (actual != null){
+            if(condicion(actual.dato)){
+                return actual.dato;
+            }
+            actual = actual.siguiente;
+        }
+        return null;
+    }
+
+    
+    insertarDespuesDe(condicion, dato) {
+        let actual = this.cabeza;
+
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                const nuevo = new Nodo(dato);
+                nuevo.siguiente = actual.siguiente;
+                actual.siguiente = nuevo;
+
+                if (actual === this.cola) {
+                    this.cola = nuevo;
+                }
+                this.tamanio++;
+                return true;
+            }
+            actual = actual.siguiente;
+        }
+        return false;
+    }
+
+    
+    eliminar(condicion) {
+        let actual = this.cabeza;
+        let anterior = null;
+
+        while (actual !== null) {
+
+            if (condicion(actual.dato)) {
+
+                if (actual === this.cabeza) {
+                    this.cabeza = actual.siguiente;
+                } else {
+                    anterior.siguiente = actual.siguiente;
+                }
+
+                if (actual === this.cola) {
+                    this.cola = anterior;
+                }
+
+                if (this.cabeza === null) {
+                    this.cola = null;
+                }
+
+                this.tamanio--;
+
+                return actual.dato;
+            }
+
+            anterior = actual;
+            actual = actual.siguiente;
+        }
+        return null;
+    }
+
+
 
 }
 

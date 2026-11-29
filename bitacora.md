@@ -104,3 +104,49 @@ Referencias que cambian:
 - cabeza ahora apunta a D.
 - cola sigue apuntando a C.
 
+# Eliminar
+
+Lista =
+cabeza → [ A ] → [ B ] → [ C ] → [ D ] → null
+                                           ↑
+                                          cola
+
+## Eliminar cabeza
+
+cabeza → [ B ] → [ C ] → [ D ] → null
+                                           ↑
+                                          cola
+
+dato eliminado = [ A ]
+
+## Eliminar nodo intermedio
+
+Dato eliminar C
+
+Lista =
+cabeza → [ A ] → [ B ] → [ C ] → [ D ] → null
+                                           ↑
+                                          cola
+
+
+cabeza → [ A ] → [ B ] → [ D ] → null
+                                           ↑
+                                          cola
+
+dato eliminado =  [ C ]
+
+## Eliminar Cola
+
+Lista =
+cabeza → [ A ] → [ B ] → [ C ] → [ D ] → null
+                                           ↑
+                                          cola
+
+cabeza → [ A ] → [ B ] → [ C ] → null
+                                   ↑
+                                  cola
+
+Dato eliminado = [ D ]
+
+# Eliminar la cola en una lista simplmente enlazada
+Es necesario recorrer la lista ya el nodo solo tiene ".siguiente" para referenciar al siguiente nodo enlazado. Necesitamos una referencia ".anterior" para referenciar al nodo anterior y por eso lo hacemos en el metodo de eliminar. necesitamos coger ese anterior para poder coger el nodo al que estaba enlazado el nodo que queremos eliminar.
