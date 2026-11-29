@@ -150,3 +150,75 @@ Dato eliminado = [ D ]
 
 # Eliminar la cola en una lista simplmente enlazada
 Es necesario recorrer la lista ya el nodo solo tiene ".siguiente" para referenciar al siguiente nodo enlazado. Necesitamos una referencia ".anterior" para referenciar al nodo anterior y por eso lo hacemos en el metodo de eliminar. necesitamos coger ese anterior para poder coger el nodo al que estaba enlazado el nodo que queremos eliminar.
+
+# Tabla comparativa entre Lista enlazada y Array
+
+| operacion | lista enlazada | array|
+|:--------- | :------------- | :--- |
+| agregar al inicio | O(1) | O(n)|
+|agregar al final | O(n) | O(1)* |
+| acceder a un elemento | O(n) | O(1) |
+| buscar un elemento | O(n) | O(n) |
+| eliminar el primero | O(1) | O(n) |
+
+# Mini-reto: Implementación de una cola FIFO
+
+## Objetivo
+
+Implementar una estructura de datos tipo cola utilizando nodos, aplicando el principio FIFO (*First In, First Out*), donde el primer elemento en ingresar es también el primero en salir.
+
+## Implementación
+
+Se creó la clase `Cola.js`, reutilizando la clase `Nodo.js`.
+
+La cola utiliza dos referencias:
+
+- `frente`: apunta al primer nodo de la cola.
+- `final`: apunta al último nodo de la cola.
+
+También se utiliza un contador para conocer la cantidad de elementos almacenados.
+
+Se implementaron los siguientes métodos:
+
+- `encolar(dato)`: agrega un elemento al final.
+- `desencolar()`: retira y devuelve el primer elemento.
+- `verFrente()`: consulta el primer elemento sin retirarlo.
+- `estaVacia()`: comprueba si la cola está vacía.
+- `tamanio()`: devuelve la cantidad de elementos.
+
+## Pruebas
+
+Se realizaron pruebas con cinco turnos veterinarios:
+
+1. Lola
+2. Toby
+3. Mía
+4. Max
+5. Luna
+
+Los elementos fueron retirados exactamente en el mismo orden en que ingresaron, comprobando el principio FIFO.
+
+También se comprobó que desencolar una cola vacía devuelve `null` y que las referencias `frente` y `final` quedan en `null` cuando se retira el último elemento.
+
+## Comparación de rendimiento
+
+Se compararon dos implementaciones procesando 100.000 turnos:
+
+- Cola enlazada basada en nodos.
+- Arreglo utilizando `push()` y `shift()`.
+
+Los tiempos obtenidos fueron:
+
+| Operación | Cola enlazada | Array |
+|---|---|---|
+| Encolar | 7.574ms | 11.306ms |
+| Desencolar | 2.369ms | 1042ms |
+
+## Análisis de complejidad
+
+La cola enlazada permite encolar y desencolar en O(1), porque utiliza las referencias `frente` y `final` para modificar directamente los extremos de la estructura, sin recorrer los nodos.
+
+En un arreglo, `push()` tiene un costo O(1) amortizado, mientras que `shift()` tiene un costo O(n), porque los elementos restantes deben reorganizar sus posiciones.
+
+Por lo tanto, al retirar una gran cantidad de elementos, la cola enlazada tiene una ventaja de rendimiento: realiza todas las extracciones en O(n) total, mientras que el arreglo puede requerir O(n²).
+
