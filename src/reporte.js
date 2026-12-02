@@ -65,7 +65,7 @@ registro.registrarAtencion("Mía (gata)", {
 });
 
 
-// Recorrer todos los historiales
+
 registro.historiales.forEach((historial, mascota) => {
 
     let cantidadAtenciones = 0;
@@ -75,7 +75,7 @@ registro.historiales.forEach((historial, mascota) => {
     console.log(`HISTORIAL DE ${mascota}`);
     console.log("==============================");
 
-    // Recorrer las atenciones de la mascota
+
     historial.recorrer((atencion) => {
 
         cantidadAtenciones++;
@@ -89,7 +89,7 @@ Costo: ${(atencion.costo)}
         `);
     });
 
-    // Buscar una vacunación
+
     const vacunacion = historial.buscar((atencion) => {
         return atencion.motivo
             .toLowerCase()

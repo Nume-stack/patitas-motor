@@ -76,6 +76,7 @@ const turnosPrueba = Array.from({ length: TOTAL }, (_, i) => ({
     horaLlegada: '09:00',
     motivo: 'Consulta'
 }));
+console.table(turnosPrueba);
 
 // --------------------------------
 // PRUEBA CON COLA ENLAZADA

@@ -222,3 +222,19 @@ En un arreglo, `push()` tiene un costo O(1) amortizado, mientras que `shift()` t
 
 Por lo tanto, al retirar una gran cantidad de elementos, la cola enlazada tiene una ventaja de rendimiento: realiza todas las extracciones en O(n) total, mientras que el arreglo puede requerir O(n²).
 
+# Calculo manual 
+## Duracion de cada atencion : 20mn
+
+| Orden | Mascota | Tipo | Llegada | Inicio atención | Espera |
+|---:|---|---|---|---:|
+| 1 | Toby | General | 8:00 | 8:00 | 0 min |
+| 2 | Luna | Urgencia | 8:10 | 8:20 | 10 min |
+| 3 | Kira | Urgencia | 8:25 | 8:40 | 15 min |
+| 4 | Rocky | Urgencia | 9:00 | 9:00 | 0 min |
+| 5 | Max | General | 8:05 | 9:20 | 75 min |
+| 6 | Simón | General | 8:20 | 9:40 | 80 min |
+| 7 | Nala | General | 8:40 | 10:00 | 80 min |
+
+El orden real de atención es:
+
+Toby → Luna → Kira → Rocky → Max → Simón → Nala
