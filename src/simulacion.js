@@ -1,5 +1,56 @@
 
 const { Recepcion } = require('./Recepcion');
+const { RegistroClinico } = require('./RegistroClinico');
+const { Editor } = require('./Editor');
+
+const recepcion = new Recepcion();
+const registro = new RegistroClinico();
+const editor = new Editor(registro);
+
+
+let errorSimulado = false;
+
+function registrarAtencionTerminada(turno) {
+
+    const atencion = {
+        fecha: 'Sábado',
+        motivo: turno.motivo,
+        horaLlegada: turno.horaLlegada,
+        horaAtencion: turno.horaAtencion,
+        costo: 0
+    };
+
+    // Simulamos el error solamente una vez
+    if (!errorSimulado) {
+
+        console.log('\nERROR: atención registrada en la mascota equivocada');
+
+        // Toby fue registrado equivocadamente en el historial de Luna
+        editor.agregar('Luna', atencion);
+
+        console.log('Historial incorrecto registrado.');
+
+        // Corregimos el error con deshacer
+        editor.deshacer();
+
+        console.log('Se deshizo el registro incorrecto.');
+
+        // Ahora registramos la atención en la mascota correcta
+        editor.agregar(turno.mascota, atencion);
+
+        console.log(
+            `Atención registrada correctamente para ${turno.mascota}.`
+        );
+
+        errorSimulado = true;
+
+    } else {
+
+        // Las demás atenciones se registran normalmente
+        editor.agregar(turno.mascota, atencion);
+    }
+}
+
 
 function aMinutos(hora) {
     const [horas, minutos] = hora.split(':').map(Number);
@@ -13,7 +64,7 @@ function formatearHora(totalMinutos) {
     return `${horas}:${String(minutos).padStart(2, '0')}`;
 }
 
-const recepcion = new Recepcion();
+
 
 const turnos = [
     {
@@ -60,44 +111,69 @@ const turnos = [
     }
 ];
 
+
 const DURACION_ATENCION = 20;
 
 let turnoActual = null;
+let indiceLlegada = 0;
+
 const resultados = [];
 
-// Recorremos la mañana minuto a minuto
-for (let minuto = aMinutos('8:00'); minuto <= aMinutos('10:20'); minuto++) {
+const inicio = aMinutos('8:00');
+const fin = aMinutos('10:20');
 
+for (let minuto = inicio; minuto <= fin; minuto++) {
 
-    for (const turno of turnos) {
-        if (aMinutos(turno.horaLlegada) === minuto) {
-            recepcion.registrarLlegada(turno);
-        }
+    // 1. Registrar todas las llegadas de este minuto
+    while (indiceLlegada < turnos.length && aMinutos(turnos[indiceLlegada].horaLlegada) === minuto
+    ) {
+        recepcion.registrarLlegada(turnos[indiceLlegada]);
+
+        indiceLlegada++;
     }
 
-
+    // 2. Comprobar si terminó la atención actual
     if (turnoActual !== null && turnoActual.finAtencion === minuto) {
+
+        // Guardamos la atención terminada en el historial
+        registrarAtencionTerminada(turnoActual.turno);
+
+        console.log(
+            `Terminó la atención de ${turnoActual.turno.mascota}`
+        );
+
         turnoActual = null;
     }
 
-
+    // 3. Si el consultorio está libre, llamamos al siguiente
     if (turnoActual === null) {
-        const siguiente = recepcion.llamarSiguiente();
 
-        if (siguiente !== null) {
-            siguiente.horaAtencion = formatearHora(minuto);
+        // Evitamos llamar a una sala vacía en cada minuto
+        if (!recepcion.urgencias.estaVacia() || !recepcion.generales.estaVacia()) {
+            const siguiente = recepcion.llamarSiguiente();
 
-            siguiente.minutosEspera = minuto - aMinutos(siguiente.horaLlegada);
-            
-            turnoActual = {
-                turno: siguiente,
-                finAtencion: minuto + DURACION_ATENCION
-            };
+            if (siguiente !== null) {
 
-            resultados.push(siguiente);
+                siguiente.horaAtencion = formatearHora(minuto);
+
+                siguiente.minutosEspera =
+                    minuto - aMinutos(siguiente.horaLlegada);
+
+                turnoActual = {
+                    turno: siguiente,
+                    finAtencion: minuto + DURACION_ATENCION
+                };
+
+                resultados.push(siguiente);
+
+                console.log(
+                    `${siguiente.mascota} comienza a las ${siguiente.horaAtencion}`
+                );
+            }
         }
     }
 }
+
 
 
 console.log('\n--- REPORTE DE ATENCIÓN ---');
@@ -107,7 +183,7 @@ console.table(resultados.map(turno => ({
     tipo: turno.tipo,
     llegada: turno.horaLlegada,
     atención: turno.horaAtencion,
-    espera: turno.minutosEspera
+    espera: `${turno.minutosEspera} minutos`
 })));
 
 
@@ -139,3 +215,28 @@ console.log(
     promedioEspera('General'),
     'minutos'
 );
+
+
+console.log('\n========== HISTORIALES CLÍNICOS ==========');
+
+registro.historiales.forEach((historial, mascota) => {
+
+    console.log(`\nMascota: ${mascota}`);
+
+    if (historial.estaVacia()) {
+        console.log('Sin atenciones registradas.');
+        return;
+    }
+
+    historial.recorrer(atencion => {
+
+        console.log({
+            fecha: atencion.fecha,
+            motivo: atencion.motivo,
+            llegada: atencion.horaLlegada,
+            atencion: atencion.horaAtencion,
+            costo: atencion.costo
+        });
+
+    });
+});

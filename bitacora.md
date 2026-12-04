@@ -273,3 +273,12 @@ El historial final esperado es A, B y C.
 
 Se comprobó que al realizar una acción nueva después de deshacer, la pila de rehacer se vacía. Por esta razón, el último intento de rehacer no modifica el historial.
 
+# Tabla de estructuras
+
+| Estructura | Principio | Uso en patitas | operaciones principales |
+| :----------| :---------| :--------------| :-----------------------|
+| Cola | FIFO | Organizar urgencias y generales por llegada | 	Encolar O(1), desencolar O(1) |
+| Pila | LIFO | Guardar acciones para deshacer y rehacer | Apilar O(1), desapilar o(1)|
+| Lista enlazada | Secuencial | Guardar atenciones de cada mascota | Agregar al final O(1), buscar O(n), eliminar O(n) |
+| Nodo | Enlace | Conectar elementos de las listas y pilas | Acceso mediante referencia o(1)|
+|Editor | acceiones reversibles | Registrar, deshacer y rehacer atenciones | Depende de las operaciones del registro|
