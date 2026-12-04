@@ -36,7 +36,7 @@ const turnos = [
     }
 ];
 
-// Encolar los cinco turnos
+
 turnos.forEach(turno => {
     cola.encolar(turno);
 });
@@ -46,7 +46,7 @@ console.log('¿Está vacía?', cola.estaVacia());
 
 console.log('Siguiente turno:', cola.verFrente());
 
-// Desencolar los cinco turnos
+
 console.log('\n--- ORDEN DE ATENCIÓN ---');
 
 while (!cola.estaVacia()) {
@@ -60,7 +60,7 @@ while (!cola.estaVacia()) {
 console.log('\nCantidad final:', cola.tamanio());
 console.log('¿Está vacía?', cola.estaVacia());
 
-// Probar desencolar una cola vacía
+
 console.log('Desencolar cola vacía:', cola.desencolar());
 console.log('Frente:', cola.frente);
 console.log('Final:', cola.final);
@@ -69,7 +69,6 @@ console.log('Final:', cola.final);
 
 const TOTAL = 100000;
 
-// Generamos los datos antes de iniciar las mediciones
 const turnosPrueba = Array.from({ length: TOTAL }, (_, i) => ({
     mascota: `Mascota ${i + 1}`,
     tutor: `Tutor ${i + 1}`,

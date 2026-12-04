@@ -238,3 +238,38 @@ Por lo tanto, al retirar una gran cantidad de elementos, la cola enlazada tiene 
 El orden real de atención es:
 
 Toby → Luna → Kira → Rocky → Max → Simón → Nala
+
+# Implementación de pila y sistema de deshacer/rehacer
+
+## Estructura utilizada
+
+Se implementó una pila basada en nodos, reutilizando la clase `Nodo` desarrollada anteriormente.
+
+Se eligió esta implementación porque permite apilar y desapilar elementos en tiempo constante O(1), modificando únicamente la referencia al tope.
+
+## Sistema de deshacer y rehacer
+
+Se creó la clase `Editor`, que utiliza una instancia de `RegistroClinico` y dos pilas:
+
+- Pila de deshacer: almacena las acciones realizadas.
+- Pila de rehacer: almacena las acciones que fueron deshechas.
+
+Cada acción se representa mediante un objeto que contiene su tipo, la mascota involucrada y la atención correspondiente. Para las eliminaciones también se almacena la posición original de la atención.
+
+## Prueba realizada
+
+Se ejecutó la siguiente secuencia:
+
+1. Agregar A.
+2. Agregar B.
+3. Eliminar A.
+4. Deshacer.
+5. Deshacer.
+6. Rehacer.
+7. Agregar C.
+8. Rehacer.
+
+El historial final esperado es A, B y C.
+
+Se comprobó que al realizar una acción nueva después de deshacer, la pila de rehacer se vacía. Por esta razón, el último intento de rehacer no modifica el historial.
+

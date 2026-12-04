@@ -1,5 +1,5 @@
 
-const {Nodo} = require('./Nodo');
+const { Nodo } = require('./Nodo');
 class ListaEnlazada {
 
     constructor() {
@@ -21,9 +21,9 @@ class ListaEnlazada {
         this.tamanio++;
     }
 
-    imprimir(){
+    imprimir() {
         let actual = this.cabeza;
-        while (actual != null){
+        while (actual != null) {
             console.log(actual.dato)
             console.log("-----------------");
             actual = actual.siguiente;
@@ -40,17 +40,17 @@ class ListaEnlazada {
         }
     }
 
-    costoTotalLista(){
+    costoTotalLista() {
         let actual = this.cabeza;
         let valorTotal = 0;
-        while (actual != null){
+        while (actual != null) {
             valorTotal += actual.dato.costo;
             actual = actual.siguiente;
         }
         console.log(`El valor total de la lista es $${valorTotal}`);
     }
 
-    agregarAlFinal(dato){
+    agregarAlFinal(dato) {
         const nuevo = new Nodo(dato);
 
         if (this.cabeza === null) {
@@ -64,32 +64,32 @@ class ListaEnlazada {
         this.tamanio++;
     }
 
-    aArreglo(){
+    aArreglo() {
         let actual = this.cabeza;
-        let lista =[];
-        while(actual != null){
+        let lista = [];
+        while (actual != null) {
             lista.push(actual.dato);
             actual = actual.siguiente;
         }
         return lista;
     }
 
-    obtenerTamanio(){
+    obtenerTamanio() {
         return this.tamanio;
     }
 
-    estaVacia(){
-        if (this.cabeza === null && this.cola === null){
+    estaVacia() {
+        if (this.cabeza === null && this.cola === null) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-    buscar(condicion){
+    buscar(condicion) {
         let actual = this.cabeza;
-        while (actual != null){
-            if(condicion(actual.dato)){
+        while (actual != null) {
+            if (condicion(actual.dato)) {
                 return actual.dato;
             }
             actual = actual.siguiente;
@@ -97,7 +97,7 @@ class ListaEnlazada {
         return null;
     }
 
-    
+
     insertarDespuesDe(condicion, dato) {
         let actual = this.cabeza;
 
@@ -118,7 +118,7 @@ class ListaEnlazada {
         return false;
     }
 
-    
+
     eliminar(condicion) {
         let actual = this.cabeza;
         let anterior = null;
@@ -151,6 +151,42 @@ class ListaEnlazada {
         }
         return null;
     }
+
+
+    insertarEnIndice(indice, dato) {
+
+        if (indice < 0 || indice > this.tamanio) {
+            return false;
+        }
+
+        if (indice === 0) {
+            this.agregarAlInicio(dato);
+            return true;
+        }
+
+
+        if (indice === this.tamanio) {
+            this.agregarAlFinal(dato);
+            return true;
+        }
+
+        let actual = this.cabeza;
+
+        for (let i = 0; i < indice - 1; i++) {
+            actual = actual.siguiente;
+        }
+
+
+        const nuevo = new Nodo(dato);
+
+        nuevo.siguiente = actual.siguiente;
+        actual.siguiente = nuevo;
+
+        this.tamanio++;
+
+        return true;
+    }
+
 
 
 
