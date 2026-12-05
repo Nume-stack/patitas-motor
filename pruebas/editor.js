@@ -1,6 +1,5 @@
-
-const { RegistroClinico } = require('../src/RegistroClinico');
-const { Editor } = require('../src/Editor');
+const { RegistroClinico } = require('../src/dominio/RegistroClinico');
+const { Editor } = require('../src/dominio/Editor');
 
 const registro = new RegistroClinico();
 const editor = new Editor(registro);
@@ -74,3 +73,28 @@ mostrarEstado('Agregar C');
 
 editor.rehacer();
 mostrarEstado('Intentar rehacer');
+
+registro.historiales.forEach((historial, mascota) => {
+    console.log(`\nHISTORIAL DE ${mascota}`);
+
+    console.log("Tamaño iterativo:", historial.obtenerTamanio());
+    console.log("Tamaño recursivo:", historial.tamanioRecursivo());
+
+    console.log(
+        "Costo recursivo:",
+        historial.costoTotalRecursivo()
+    );
+
+    console.log("Búsqueda iterativa:");
+    console.log(
+        historial.buscar(atencion => atencion.motivo === "Vacunación")
+    );
+
+    console.log("Búsqueda recursiva:");
+    console.log(
+        historial.buscarRecursivo(atencion => atencion.motivo === "Vacunación")
+    );
+
+    console.log("Historial en orden inverso:");
+    historial.imprimirAlReves();
+});

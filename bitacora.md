@@ -282,3 +282,48 @@ Se comprobó que al realizar una acción nueva después de deshacer, la pila de 
 | Lista enlazada | Secuencial | Guardar atenciones de cada mascota | Agregar al final O(1), buscar O(n), eliminar O(n) |
 | Nodo | Enlace | Conectar elementos de las listas y pilas | Acceso mediante referencia o(1)|
 |Editor | acceiones reversibles | Registrar, deshacer y rehacer atenciones | Depende de las operaciones del registro|
+
+# Caso base, reduccion y combinacion
+
+| funcion | Caso Base | Reduccion | Combinacion |
+| :-------| :---------| :---------| :-----------|
+| ContarServicios | La categoria no tiene subcategoria | LLamar a la funcion por cada subcategoria | Sumar los servicios actuales y los resultados de las subcategorias |
+| ListarCatagalogo | No hay subcategorias que recorrer | llamar a la funcion con cada subcategoria y aumentar el nivel | Imprimir la categoria y sus servicios con la sangria correspondiente |
+| Profundidad | la categoria no tiene subcategorias: su profundidad es 1 | Calcular la profundidad de cada subcategoria | tomar la profundidad mayor y sumarle 1 |
+
+# Error de aplicar el descuento en cada llamada
+
+Tomando el paquete de cirugias:
+
+1. Esterilización tiene $630.000. Con descuento devuelve $567.000.
+2. Limpieza dental tiene $150.000. Con descuento devuelve $135.000.
+3. Cirugías suma esos resultados: $702.000.
+4. La función vuelve a descontar el 10 %: $631.800.
+
+Se descuentan 70.200 adicionales por error.
+
+El descuento debe de aplicarse una sola vez, cuando ya se termino de recorrer todo el arbol. POr eso se separa Sumarservicios() de precioPaquete().
+
+# Tabla de complejidad
+
+| Operacion | Version | Tiempo | Memoria auxiliar |
+| :---------| :-------| :------| :----------------|
+| Tamaño | Iterativa | O(n) | O(1) |
+| Tamaño | recursiva | O(n) | O(n) |
+| Sumar costso | iterativa | O(n) | O(1) |
+| Sumar costos | recursiva | O(n) | O(n) |
+| Buscar | Iterativa | O(n) | O(1) | 
+| Buscar | Recursiva | O(n) | O(n) |
+
+# Que version dejar como oficial en patitas
+
+| operacion | version oficial | justificacion |
+|:----------|:----------------|:--------------|
+|ObtenerTamanio() | iterativa | evita consumir memoria adicional en la pila |
+| costoTotalLista() | Iterativa | Recorre todos los nodos sin riesgo de desbordamiento recursivo |
+| buscar() | iterativa | Permite buscar sin acomular llamada |
+| imprimirAlReves() | recursiva para el ejercicio | demuestra el funcionamiento LIFO de la pila de llamadas; usarla solo con historiales pequeños | 
+
+La razón principal es que un historial clínico podría crecer mucho con el tiempo. No conviene que una operación habitual falle porque la lista tiene demasiadas atenciones.
+
+Las versiones recursivas siguen siendo útiles para aprender y demostrar el comportamiento de las estructuras.

@@ -1,4 +1,5 @@
-const { Cola } = require('./Cola');
+const { RegistroClinico } = require('./RegistroClinico');
+const { Cola } = require('../estructuras/Cola');
 
 class Recepcion {
     constructor() {
